@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-29
+
 ### Added
 
 - Installable as a Progressive Web App: web manifest, home-screen icons (including maskable and Apple touch icons) and a service worker that caches the app shell. API requests are never cached.
@@ -28,5 +30,6 @@ All notable changes to this project are documented here. The format follows [Kee
 - Docker image (distroless, non-root, multi-arch) and docker-compose example.
 - CI for pull requests, tag-driven releases to GHCR, Dependabot, and a Makefile with lint, test, coverage, build and release targets.
 
-[Unreleased]: https://github.com/projector22/symmetrical-spoon/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/projector22/symmetrical-spoon/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/projector22/symmetrical-spoon/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/projector22/symmetrical-spoon/releases/tag/v0.1.0
