@@ -80,8 +80,11 @@ test-frontend: ## Vitest (unit + browser component tests)
 
 coverage: coverage-backend coverage-frontend ## Run tests and enforce the coverage minimum
 
+# -count=1 bypasses the test cache: with -coverpkg, cached results from
+# packages that do not import a changed package replay its old coverage
+# blocks, so the merged profile under-reports (and CI restores that cache).
 coverage-backend: ## Go coverage, fails below the 95% minimum
-	cd backend && go test -race -covermode=atomic -coverpkg=./internal/... -coverprofile=coverage.out ./...
+	cd backend && go test -count=1 -race -covermode=atomic -coverpkg=./internal/... -coverprofile=coverage.out ./...
 	cd backend && ../scripts/check-coverage.sh coverage.out $(COVERAGE_MIN)
 
 coverage-frontend: ## Vitest coverage, fails below the thresholds in vite.config.ts
