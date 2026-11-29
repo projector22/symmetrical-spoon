@@ -9,19 +9,94 @@ A self-hosted take on the classic code-breaking game. The server picks a secret 
 - **Accessible.** Every peg is numbered, so the game never relies on colour alone.
 - **Easy to self-host.** One small container holds one static binary and one SQLite file.
 
-## Quick start (Docker)
+## Installing
 
-```sh
-docker compose up -d
+Each release publishes a ready-made image to the GitHub Container Registry (GHCR). It is public, so you don't need a GitHub account or `docker login`, and you don't need to clone this repository.
+
+```
+ghcr.io/projector22/symmetrical-spoon
 ```
 
-Then open <http://localhost:8080> and create an account. Data lives in the `mastermind-data` volume.
+| Tag                   | Points to                                            |
+| --------------------- | ---------------------------------------------------- |
+| `latest`              | The newest release.                                  |
+| `1.2` (major.minor)   | The newest patch release in that line (gets fixes).  |
+| `1.2.3` (exact)       | One specific release. Never changes.                 |
 
-Or without compose:
+Images are built for `linux/amd64` and `linux/arm64` (e.g. Raspberry Pi 4/5, Apple Silicon); Docker picks the right one automatically. See the [releases page](https://github.com/projector22/symmetrical-spoon/releases) for what changed in each version.
+
+### Option 1: Docker Compose (recommended)
+
+Create a folder for the app, and in it a file called `compose.yaml`:
+
+```yaml
+services:
+  mastermind:
+    image: ghcr.io/projector22/symmetrical-spoon:latest   # or pin e.g. :0.1.0
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      ALLOW_SIGNUP: "true"     # set to "false" once your players have accounts
+      COOKIE_SECURE: "false"   # set to "true" when served over HTTPS
+    volumes:
+      - mastermind-data:/data
+
+volumes:
+  mastermind-data:
+```
+
+Then, from that folder:
 
 ```sh
-docker run -d --name mastermind -p 8080:8080 -v mastermind-data:/data \
+docker compose pull     # download the image from GHCR
+docker compose up -d    # start it in the background
+```
+
+Open <http://localhost:8080> (or `http://<server-ip>:8080`) and create an account. Your data lives in the `mastermind-data` volume, which survives upgrades and restarts.
+
+### Option 2: plain `docker run`
+
+```sh
+docker pull ghcr.io/projector22/symmetrical-spoon:latest
+docker run -d --name mastermind --restart unless-stopped \
+  -p 8080:8080 -v mastermind-data:/data \
   ghcr.io/projector22/symmetrical-spoon:latest
+```
+
+### Upgrading
+
+Back up your database first (see [Backups](#backups)), then:
+
+```sh
+# Compose
+docker compose pull && docker compose up -d
+
+# Plain docker
+docker pull ghcr.io/projector22/symmetrical-spoon:latest
+docker rm -f mastermind
+docker run -d --name mastermind --restart unless-stopped \
+  -p 8080:8080 -v mastermind-data:/data \
+  ghcr.io/projector22/symmetrical-spoon:latest
+```
+
+The database schema is migrated automatically on start-up. To roll back, pin the previous exact tag (e.g. `:0.1.0`) and restore your backup; migrations only move forward.
+
+To upgrade automatically, a tool such as [Watchtower](https://containrrr.dev/watchtower/) can watch the `latest` or `major.minor` tag.
+
+### Checking the running version
+
+```sh
+docker image inspect ghcr.io/projector22/symmetrical-spoon:latest \
+  --format '{{ index .Config.Labels "org.opencontainers.image.version" }}'
+```
+
+### Building from source instead
+
+If you have cloned the repository, the bundled [docker-compose.yml](docker-compose.yml) can also build the image locally:
+
+```sh
+docker compose up -d --build
 ```
 
 ### Configuration

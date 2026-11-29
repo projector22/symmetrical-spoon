@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- README: full instructions for installing, upgrading and pinning the prebuilt image from the GitHub Container Registry.
+
 ## [0.1.0] - 2026-11-29
 
 ### Added
