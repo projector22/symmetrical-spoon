@@ -7,6 +7,7 @@ A self-hosted take on the classic code-breaking game. The server picks a secret 
 - **Save and resume.** Leave a game at any time and pick it up later. Only active play time is counted: the clock stops when you save, close the tab or switch apps.
 - **Mobile first.** Big tap targets and a thumb-reachable layout, plus keyboard play on desktop (keys `1`–`8` pick colours, `Backspace` clears, `Enter` submits).
 - **Accessible.** Every peg is numbered, so the game never relies on colour alone.
+- **Installable.** Add it to your home screen or desktop as an app (PWA).
 - **Easy to self-host.** One small container holds one static binary and one SQLite file.
 
 ## Installing
@@ -118,6 +119,16 @@ All settings are environment variables:
 
 Terminate TLS at your proxy (Caddy, Traefik, nginx), forward to port 8080 and set `COOKIE_SECURE=true`. The rate limiter keys on the connecting IP address, so if the proxy runs on the same host every client shares one limit. In that case raise `AUTH_RATE_LIMIT` to suit.
 
+### Installing as an app (PWA)
+
+Mastermind is a Progressive Web App, so it can be installed and launched like a native app, full screen and without browser chrome.
+
+- **Android (Chrome):** open the site, then tap **⋮ → Install app** (or accept the install prompt).
+- **iPhone / iPad (Safari):** tap **Share → Add to Home Screen**.
+- **Desktop (Chrome, Edge):** click the install icon at the right of the address bar.
+
+Browsers only offer installation over **HTTPS** (or on `localhost`), so put the app behind a TLS-terminating reverse proxy (see above) before installing it on your phone. The service worker caches the app shell so it opens instantly, but games are stored on the server, so you need a connection to play.
+
 ### Backups
 
 The database is a single SQLite file in WAL mode. Copy `mastermind.db` (plus its `-wal` file, if present) while the container is stopped, or use `sqlite3 mastermind.db ".backup backup.db"` while it runs.
@@ -145,6 +156,7 @@ make test          # unit and component tests
 make e2e           # Playwright journey against the real binary
 make build         # single binary at backend/bin/mastermind with the UI embedded
 make docker-build  # container image
+make icons         # regenerate PWA icons from frontend/icons/*.svg (needs rsvg-convert)
 make help          # everything else
 ```
 
@@ -162,6 +174,9 @@ frontend/           SvelteKit (Svelte 5, TypeScript, Tailwind) static SPA
   src/lib/api/      typed API client with zod-validated responses
   src/lib/game/     client-side game state and helpers
   src/lib/pages/    page components; src/routes only wires them to URLs
+  src/lib/pwa/      service-worker caching rules (pure, unit tested)
+  src/service-worker/  service worker wiring, with its own WebWorker tsconfig
+  icons/            SVG sources for the PWA icons in static/icons
 scripts/            coverage gate and release automation
 ```
 

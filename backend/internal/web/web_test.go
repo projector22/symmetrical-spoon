@@ -19,6 +19,8 @@ var site = fstest.MapFS{
 	"robots.txt":                  {Data: []byte("User-agent: *")},
 	"_app/immutable/entry.abc.js": {Data: []byte("console.log(1)")},
 	"_app/version.json":           {Data: []byte(`{"version":"1"}`)},
+	"manifest.webmanifest":        {Data: []byte(`{"name":"Mastermind"}`)},
+	"service-worker.js":           {Data: []byte("self.addEventListener('fetch', () => {})")},
 }
 
 func get(t *testing.T, h http.Handler, method, path string) *httptest.ResponseRecorder {
@@ -39,6 +41,20 @@ func TestServesFiles(t *testing.T) {
 	rec = get(t, h, http.MethodGet, "/_app/immutable/entry.abc.js")
 	assert.Equal(t, http.StatusOK, rec.Code)
 	assert.Contains(t, rec.Header().Get("Cache-Control"), "immutable")
+}
+
+func TestServesPWAFiles(t *testing.T) {
+	h := Handler(site)
+
+	rec := get(t, h, http.MethodGet, "/manifest.webmanifest")
+	assert.Equal(t, http.StatusOK, rec.Code)
+	assert.Equal(t, "application/manifest+json", rec.Header().Get("Content-Type"))
+
+	// The worker must be revalidated so new deploys reach installed apps.
+	rec = get(t, h, http.MethodGet, "/service-worker.js")
+	assert.Equal(t, http.StatusOK, rec.Code)
+	assert.Equal(t, "no-cache", rec.Header().Get("Cache-Control"))
+	assert.Contains(t, rec.Header().Get("Content-Type"), "javascript")
 }
 
 func TestRootServesIndex(t *testing.T) {

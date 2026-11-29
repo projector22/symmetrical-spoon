@@ -84,3 +84,33 @@ test('rejects a duplicate username', async ({ page, context }) => {
 	await page.getByRole('button', { name: 'Sign up' }).click();
 	await expect(page.getByRole('alert')).toContainText('taken');
 });
+
+test('is installable as a PWA', async ({ page, request }) => {
+	await page.goto('/login');
+
+	const href = await page.locator('link[rel="manifest"]').getAttribute('href');
+	expect(href).not.toBeNull();
+	const res = await request.get(new URL(href ?? '', page.url()).href);
+	expect(res.headers()['content-type']).toBe('application/manifest+json');
+	const manifest = (await res.json()) as {
+		display: string;
+		start_url: string;
+		icons: { src: string; sizes: string; purpose: string }[];
+	};
+	expect(manifest.display).toBe('standalone');
+	expect(manifest.start_url).toBe('/');
+	expect(manifest.icons.map((i) => i.sizes)).toEqual(
+		expect.arrayContaining(['192x192', '512x512'])
+	);
+	expect(manifest.icons.some((i) => i.purpose === 'maskable')).toBe(true);
+	for (const icon of manifest.icons) {
+		expect((await request.get(icon.src)).ok(), icon.src).toBe(true);
+	}
+
+	// The service worker installs, precaches the shell and takes control.
+	const scope = await page.evaluate(async () => {
+		const registration = await navigator.serviceWorker.ready;
+		return registration.scope;
+	});
+	expect(new URL(scope).pathname).toBe('/');
+});

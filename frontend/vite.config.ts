@@ -44,7 +44,9 @@ export default defineConfig({
 		coverage: {
 			provider: 'v8',
 			include: ['src/**/*.{ts,svelte}'],
-			exclude: ['src/**/*.{test,spec}.ts', 'src/**/*.d.ts', 'src/test/**'],
+			// src/service-worker is thin wiring around #lib/pwa (tested) and
+			// is exercised by the e2e suite in a real browser.
+			exclude: ['src/**/*.{test,spec}.ts', 'src/**/*.d.ts', 'src/test/**', 'src/service-worker/**'],
 			reporter: ['text', 'html', 'lcov'],
 			thresholds: { lines: 95, functions: 95, branches: 95, statements: 95 }
 		},

@@ -28,6 +28,7 @@ Set up skills and other relevant instructions as needed in the project's .claude
 - **API contract** is mirrored in `backend/internal/api/dto.go` and `frontend/src/lib/api/schemas.ts` (zod, types inferred). Change both together.
 - **Frontend imports** use the `#lib/...` subpath alias with explicit `.ts`/`.svelte` extensions. Internal links and `goto` use `resolve()` from `$app/paths`. Route files in `src/routes` only render components from `src/lib/pages`.
 - **Tests.** Go uses testify and real temp-file SQLite. Frontend `*.spec.ts` files run in Node; `*.svelte.spec.ts` files run in Chromium via Vitest browser mode, with SvelteKit modules faked in `src/test/setup.ts`.
+- **PWA.** The service worker lives in `frontend/src/service-worker/` with its own tsconfig (SvelteKit 3 uses `$app/service-worker`, `$app/manifest` and `$app/env`, not `$service-worker`). Its caching rules live in `src/lib/pwa/strategy.ts` and are unit tested. `/api/` is never cached. Regenerate icons with `make icons`.
 - **Version metadata** comes from the `VERSION` file and `-ldflags`, never from git at runtime.
 - **Skills** in `.claude/skills`: `run-checks`, `add-api-endpoint`, `add-migration`, `prepare-release`.
 

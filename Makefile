@@ -100,6 +100,17 @@ build-frontend: ## Build the SPA and stage it for embedding
 	find $(WEB_DIST) -mindepth 1 ! -name .gitkeep -delete
 	cp -R frontend/build/. $(WEB_DIST)/
 
+ICON_SRC := frontend/icons
+ICON_OUT := frontend/static/icons
+
+.PHONY: icons
+icons: ## Regenerate PWA icons from frontend/icons/*.svg (needs rsvg-convert)
+	rsvg-convert -w 192 -h 192 $(ICON_SRC)/icon.svg -o $(ICON_OUT)/icon-192.png
+	rsvg-convert -w 512 -h 512 $(ICON_SRC)/icon.svg -o $(ICON_OUT)/icon-512.png
+	rsvg-convert -w 512 -h 512 $(ICON_SRC)/icon-maskable.svg -o $(ICON_OUT)/icon-maskable-512.png
+	rsvg-convert -w 180 -h 180 $(ICON_SRC)/icon-maskable.svg -o $(ICON_OUT)/apple-touch-icon.png
+	cp $(ICON_SRC)/icon.svg frontend/static/favicon.svg
+
 build-backend: ## Compile the Go binary to backend/bin/mastermind
 	cd backend && CGO_ENABLED=0 go build -trimpath -ldflags "$(LDFLAGS)" -o bin/mastermind ./cmd/server
 

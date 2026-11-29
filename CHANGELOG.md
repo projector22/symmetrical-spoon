@@ -4,8 +4,15 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- Installable as a Progressive Web App: web manifest, home-screen icons (including maskable and Apple touch icons) and a service worker that caches the app shell. API requests are never cached.
+- `make icons` regenerates the PNG icons from their SVG sources.
+
 ### Changed
 
+- Feedback pegs are laid out in two rows (2×2 for four pegs, 3 + 2 for five), like the physical board.
+- The end of a game is shown in a panel below the board instead of a modal, and the secret code is revealed as a final row lined up under your guesses so you can compare them.
 - README: full instructions for installing, upgrading and pinning the prebuilt image from the GitHub Container Registry.
 
 ## [0.1.0] - 2026-11-29

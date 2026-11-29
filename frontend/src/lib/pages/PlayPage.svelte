@@ -7,7 +7,7 @@
 	import Alert from '#lib/components/Alert.svelte';
 	import Board from '#lib/components/Board.svelte';
 	import ColourPicker from '#lib/components/ColourPicker.svelte';
-	import GameOverDialog from '#lib/components/GameOverDialog.svelte';
+	import GameResult from '#lib/components/GameResult.svelte';
 	import Loading from '#lib/components/Loading.svelte';
 	import Timer from '#lib/components/Timer.svelte';
 	import { GameController } from '#lib/game/controller.svelte.ts';
@@ -201,18 +201,16 @@
 					</button>
 				{/if}
 			</div>
+		{:else}
+			<GameResult
+				game={c.game}
+				onplayagain={() => void playAgain(c)}
+				onhome={() => void goto(resolve('/'))}
+			/>
 		{/if}
 
 		{#if c.error}
 			<Alert message={c.error} />
 		{/if}
 	</div>
-
-	{#if c.finished}
-		<GameOverDialog
-			game={c.game}
-			onplayagain={() => void playAgain(c)}
-			onhome={() => void goto(resolve('/'))}
-		/>
-	{/if}
 {/if}

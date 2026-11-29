@@ -41,6 +41,10 @@ func Handler(fsys fs.FS) http.Handler {
 			name = "index.html"
 		}
 		if info, err := fs.Stat(fsys, name); err == nil && !info.IsDir() {
+			// Go's built-in MIME table (and distroless images) lack this type.
+			if path.Ext(name) == ".webmanifest" {
+				w.Header().Set("Content-Type", "application/manifest+json")
+			}
 			if strings.HasPrefix(name, "_app/immutable/") {
 				w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
 			} else {
