@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-11-29
+
 ### Added
 
 - Mastermind gameplay with Easy, Classic and Hard presets; the server sets and scores the secret code.
@@ -15,4 +17,5 @@ All notable changes to this project are documented here. The format follows [Kee
 - Docker image (distroless, non-root, multi-arch) and docker-compose example.
 - CI for pull requests, tag-driven releases to GHCR, Dependabot, and a Makefile with lint, test, coverage, build and release targets.
 
-[Unreleased]: https://github.com/projector22/symmetrical-spoon/commits/master
+[Unreleased]: https://github.com/projector22/symmetrical-spoon/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/projector22/symmetrical-spoon/releases/tag/v0.1.0
