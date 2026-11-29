@@ -5,7 +5,7 @@ import { render } from 'vitest-browser-svelte';
 import { GameController, type GameApi } from '#lib/game/controller.svelte.ts';
 import { game } from '../../test/factories.ts';
 import Board from './Board.svelte';
-import GameOverDialog from './GameOverDialog.svelte';
+import GameResult from './GameResult.svelte';
 import Timer from './Timer.svelte';
 
 const noopApi: GameApi = {
@@ -66,6 +66,26 @@ describe('Board', () => {
 		await expect
 			.element(page.getByRole('group', { name: 'Your next guess' }))
 			.not.toBeInTheDocument();
+		await expect.element(page.getByRole('group', { name: 'Secret code' })).not.toBeInTheDocument();
+	});
+
+	it('reveals the secret as a final row under the guesses', async () => {
+		const c = new GameController(
+			game({
+				status: 'lost',
+				running: false,
+				secret: [5, 4, 3, 2],
+				turns: [{ colours: [0, 1, 2, 3], black: 0, white: 2 }]
+			}),
+			noopApi
+		);
+		const { container } = await render(Board, { controller: c });
+		const secret = page.getByRole('group', { name: 'Secret code' });
+		await expect.element(secret).toBeInTheDocument();
+		await expect.element(secret.getByRole('img', { name: 'Orange (6)' })).toBeInTheDocument();
+		// The secret row follows the guess list so the two can be compared.
+		const list = container.querySelector('ol');
+		expect(list?.nextElementSibling?.getAttribute('aria-label')).toBe('Secret code');
 	});
 });
 
@@ -87,10 +107,10 @@ describe('Timer', () => {
 	});
 });
 
-describe('GameOverDialog', () => {
-	it('celebrates a win', async () => {
+describe('GameResult', () => {
+	it('celebrates a win and focuses the result', async () => {
 		const onplayagain = vi.fn();
-		await render(GameOverDialog, {
+		await render(GameResult, {
 			game: game({
 				status: 'won',
 				running: false,
@@ -101,14 +121,16 @@ describe('GameOverDialog', () => {
 			onplayagain,
 			onhome: vi.fn()
 		});
-		await expect.element(page.getByRole('heading', { name: 'Code cracked!' })).toBeInTheDocument();
+		const heading = page.getByRole('heading', { name: 'Code cracked!' });
+		await expect.element(heading).toHaveFocus();
 		await expect.element(page.getByText('Solved in 1 guess and 1:01.')).toBeInTheDocument();
+		await expect.element(page.getByRole('dialog')).not.toBeInTheDocument();
 		await page.getByRole('button', { name: 'Play again' }).click();
 		expect(onplayagain).toHaveBeenCalledOnce();
 	});
 
 	it('pluralises guesses', async () => {
-		await render(GameOverDialog, {
+		await render(GameResult, {
 			game: game({
 				status: 'won',
 				running: false,
@@ -123,29 +145,28 @@ describe('GameOverDialog', () => {
 		await expect.element(page.getByText(/Solved in 2 guesses/)).toBeInTheDocument();
 	});
 
-	it('reveals the secret after a loss', async () => {
+	it('points to the revealed secret after a loss', async () => {
 		const onhome = vi.fn();
-		await render(GameOverDialog, {
+		await render(GameResult, {
 			game: game({ status: 'lost', running: false, secret: [5, 4, 3, 2] }),
 			onplayagain: vi.fn(),
 			onhome
 		});
 		await expect.element(page.getByRole('heading', { name: 'Out of guesses' })).toBeInTheDocument();
-		await expect.element(page.getByRole('img', { name: 'Orange (6)' })).toBeInTheDocument();
+		await expect.element(page.getByText(/shown under your guesses/)).toBeInTheDocument();
 		await page.getByRole('button', { name: 'Home' }).click();
 		expect(onhome).toHaveBeenCalledOnce();
 	});
 
-	it('handles forfeits and Escape', async () => {
-		const onhome = vi.fn();
-		await render(GameOverDialog, {
+	it('handles a forfeit without a secret', async () => {
+		await render(GameResult, {
 			game: game({ status: 'forfeited', running: false, secret: null }),
 			onplayagain: vi.fn(),
-			onhome
+			onhome: vi.fn()
 		});
 		await expect.element(page.getByRole('heading', { name: 'You gave up' })).toBeInTheDocument();
-		await expect.element(page.getByLabelText('Secret code')).not.toBeInTheDocument();
-		document.querySelector('dialog')?.dispatchEvent(new Event('cancel', { cancelable: true }));
-		expect(onhome).toHaveBeenCalledOnce();
+		await expect
+			.element(page.getByText('Better luck next time.', { exact: true }))
+			.toBeInTheDocument();
 	});
 });

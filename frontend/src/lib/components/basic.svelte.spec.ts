@@ -60,6 +60,17 @@ describe('FeedbackPegs', () => {
 		);
 		expect(kinds).toEqual(['black', 'white', 'white', 'none', 'none']);
 	});
+
+	it('lays the marks out in two rows', async () => {
+		const four = await render(FeedbackPegs, { black: 2, white: 1, pegs: 4 });
+		const grid4 = four.container.querySelector<HTMLElement>('[role="img"]');
+		expect(grid4?.style.gridTemplateColumns).toBe('repeat(2, min-content)');
+		await four.unmount();
+
+		const five = await render(FeedbackPegs, { black: 0, white: 0, pegs: 5 });
+		const grid5 = five.container.querySelector<HTMLElement>('[role="img"]');
+		expect(grid5?.style.gridTemplateColumns).toBe('repeat(3, min-content)');
+	});
 });
 
 describe('GuessRow', () => {

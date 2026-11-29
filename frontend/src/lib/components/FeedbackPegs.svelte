@@ -17,9 +17,17 @@
 		)
 	);
 	const label = $derived(feedbackLabel(black, white));
+	// Two rows, like the physical board: 2×2 for four pegs, 3 + 2 for five.
+	const columns = $derived(Math.ceil(pegs / 2));
 </script>
 
-<div class="grid w-fit grid-cols-3 gap-1" role="img" aria-label={label} title={label}>
+<div
+	class="grid w-fit gap-1"
+	style:grid-template-columns={`repeat(${String(columns)}, min-content)`}
+	role="img"
+	aria-label={label}
+	title={label}
+>
 	{#each marks as kind, i (i)}
 		<span
 			data-kind={kind}

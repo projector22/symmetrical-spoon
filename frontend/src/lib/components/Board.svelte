@@ -27,6 +27,25 @@
 		</ol>
 	{/if}
 
+	{#if game.secret}
+		<!-- Same column layout as GuessRow so the code lines up under each guess. -->
+		<div
+			class="flex items-center gap-3 rounded-xl border-t-2 border-dashed border-slate-300 px-2 pt-2.5 pb-1.5 dark:border-slate-700"
+			role="group"
+			aria-label="Secret code"
+		>
+			<span class="w-5" aria-hidden="true"></span>
+			<div class="flex gap-1.5">
+				{#each game.secret as colour, i (i)}
+					<Peg {colour} size="sm" />
+				{/each}
+			</div>
+			<span class="ml-auto text-xs font-semibold tracking-wide text-slate-500 uppercase">
+				Secret
+			</span>
+		</div>
+	{/if}
+
 	{#if game.status === 'in_progress'}
 		<div
 			class="flex items-center gap-3 rounded-xl bg-indigo-50 px-2 py-2 dark:bg-indigo-950/40"
