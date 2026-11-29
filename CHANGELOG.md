@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+
+- CI no longer fails the backend coverage check spuriously. Coverage runs now bypass Go's test cache, which could replay out-of-date results after a file changed and under-report coverage.
+
 ## [0.2.0] - 2026-11-29
 
 ### Added
@@ -15,7 +19,6 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - Feedback pegs are laid out in two rows (2×2 for four pegs, 3 + 2 for five), like the physical board.
 - The end of a game is shown in a panel below the board instead of a modal, and the secret code is revealed as a final row lined up under your guesses so you can compare them.
-- Backend coverage runs bypass Go's test cache, which could replay stale coverage blocks and fail CI.
 - README: full instructions for installing, upgrading and pinning the prebuilt image from the GitHub Container Registry.
 
 ## [0.1.0] - 2026-11-29
