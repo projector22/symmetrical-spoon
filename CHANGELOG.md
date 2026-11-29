@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-11-29
+
 ### Fixed
 
 - CI no longer fails the backend coverage check spuriously. Coverage runs now bypass Go's test cache, which could replay out-of-date results after a file changed and under-report coverage.
@@ -34,6 +36,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - Docker image (distroless, non-root, multi-arch) and docker-compose example.
 - CI for pull requests, tag-driven releases to GHCR, Dependabot, and a Makefile with lint, test, coverage, build and release targets.
 
-[Unreleased]: https://github.com/projector22/symmetrical-spoon/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/projector22/symmetrical-spoon/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/projector22/symmetrical-spoon/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/projector22/symmetrical-spoon/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/projector22/symmetrical-spoon/releases/tag/v0.1.0
