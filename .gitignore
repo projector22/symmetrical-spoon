@@ -1,0 +1,19 @@
+# Build output
+/backend/bin/
+/backend/coverage.out
+/backend/internal/web/dist/*
+!/backend/internal/web/dist/.gitkeep
+
+# Local data
+/data/
+*.db
+*.db-shm
+*.db-wal
+
+# Editors / OS
+.DS_Store
+.idea/
+*.swp
+
+# Claude Code local settings
+.claude/settings.local.json

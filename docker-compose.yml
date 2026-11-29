@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Example self-hosting configuration. See README.md for every option.
+services:
+  mastermind:
+    image: ghcr.io/projector22/symmetrical-spoon:latest
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      # Set to "false" once everyone who should have an account has one.
+      ALLOW_SIGNUP: "true"
+      # Set to "true" when served over HTTPS (e.g. behind a reverse proxy).
+      COOKIE_SECURE: "false"
+      LOG_LEVEL: "info"
+    volumes:
+      - mastermind-data:/data
+
+volumes:
+  mastermind-data:

@@ -1,0 +1,58 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+@import 'tailwindcss';
+
+/*
+ * Peg colours. Chosen for distinctness; every peg also shows its number so
+ * the game is playable without relying on colour perception. `static` makes
+ * Tailwind always emit these variables: they are read via var() in inline
+ * styles, which its class scanner cannot detect.
+ */
+@theme static {
+	--color-peg-1: #ef4444;
+	--color-peg-2: #3b82f6;
+	--color-peg-3: #22c55e;
+	--color-peg-4: #facc15;
+	--color-peg-5: #a855f7;
+	--color-peg-6: #f97316;
+	--color-peg-7: #06b6d4;
+	--color-peg-8: #ec4899;
+}
+
+@layer base {
+	html {
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	body {
+		@apply min-h-dvh bg-slate-100 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+	}
+
+	:focus-visible {
+		@apply outline-2 outline-offset-2 outline-indigo-500;
+	}
+}
+
+/* Reusable utilities (Tailwind v4 requires @utility for classes used with @apply). */
+@utility btn {
+	@apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 font-semibold transition select-none disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility btn-primary {
+	@apply btn bg-indigo-600 text-white hover:bg-indigo-500 active:bg-indigo-700;
+}
+
+@utility btn-secondary {
+	@apply btn bg-slate-200 text-slate-900 hover:bg-slate-300 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700;
+}
+
+@utility btn-danger {
+	@apply btn bg-rose-600 text-white hover:bg-rose-500;
+}
+
+@utility card {
+	@apply rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800;
+}
+
+@utility input {
+	@apply block min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base dark:border-slate-700 dark:bg-slate-900;
+}

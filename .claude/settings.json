@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Bash(git:*)",
+      "Bash(gh:*)",
+      "Bash(npm install:*)",
+      "Bash(npm i:*)",
+      "Bash(npm ci:*)",
+      "Bash(npm add:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(npm update:*)",
+      "Bash(npx playwright install:*)",
+      "Bash(go get:*)",
+      "Bash(go install:*)",
+      "Bash(go mod download:*)",
+      "Bash(go mod tidy:*)",
+      "Bash(make install:*)",
+      "Bash(make install-backend:*)",
+      "Bash(make install-frontend:*)",
+      "Bash(make release:*)",
+      "Bash(scripts/release.sh:*)"
+    ],
+    "allow": [
+      "Bash(make help)",
+      "Bash(make check)",
+      "Bash(make lint:*)",
+      "Bash(make lint-backend)",
+      "Bash(make lint-frontend)",
+      "Bash(make typecheck)",
+      "Bash(make test:*)",
+      "Bash(make coverage:*)",
+      "Bash(make build:*)",
+      "Bash(make e2e)",
+      "Bash(make fmt)",
+      "Bash(go test:*)",
+      "Bash(go vet:*)",
+      "Bash(go build:*)",
+      "Bash(golangci-lint run:*)",
+      "Bash(golangci-lint fmt:*)",
+      "Bash(npm run lint)",
+      "Bash(npm run format)",
+      "Bash(npm run check)",
+      "Bash(npm run test:*)",
+      "Bash(npm run coverage)",
+      "Bash(npm run build)",
+      "Bash(npm test)",
+      "Bash(npx vitest:*)",
+      "Bash(npx eslint:*)",
+      "Bash(npx prettier:*)"
+    ]
+  }
+}

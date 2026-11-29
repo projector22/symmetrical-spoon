@@ -1,0 +1,60 @@
+# golangci-lint v2 configuration. Run with `make lint-backend`.
+version: "2"
+
+run:
+  timeout: 5m
+
+linters:
+  # Defaults (errcheck, govet, ineffassign, staticcheck, unused) plus:
+  enable:
+    - bodyclose
+    - errorlint
+    - gocritic
+    - gosec
+    - misspell
+    - nilerr
+    - noctx
+    - revive
+    - rowserrcheck
+    - sqlclosecheck
+    - unconvert
+    - unparam
+    - usestdlibvars
+  settings:
+    misspell:
+      # British spelling is used deliberately (colour, etc.).
+      locale: UK
+    revive:
+      rules:
+        - name: exported
+        - name: package-comments
+        - name: var-naming
+        - name: indent-error-flow
+        - name: errorf
+        - name: error-strings
+        - name: unused-parameter
+          disabled: true
+    gosec:
+      excludes:
+        # G104 duplicates errcheck.
+        - G104
+  exclusions:
+    presets:
+      - std-error-handling
+    rules:
+      - path: _test\.go
+        linters:
+          - gosec
+          - unparam
+          # Tests use httptest.NewRequest and a helper that closes bodies.
+          - noctx
+          - bodyclose
+
+formatters:
+  enable:
+    - gofumpt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/projector22/symmetrical-spoon

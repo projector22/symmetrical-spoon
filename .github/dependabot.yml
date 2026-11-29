@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /backend
+    schedule:
+      interval: weekly
+    groups:
+      go-dependencies:
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+    groups:
+      svelte:
+        patterns: ["svelte", "svelte-check", "@sveltejs/*", "prettier-plugin-svelte", "eslint-plugin-svelte"]
+      vite-and-vitest:
+        patterns: ["vite", "vitest", "@vitest/*", "vitest-browser-svelte"]
+      lint-and-format:
+        patterns: ["eslint", "@eslint/*", "typescript-eslint", "eslint-config-prettier", "globals", "prettier", "prettier-plugin-tailwindcss"]
+      tailwind:
+        patterns: ["tailwindcss", "@tailwindcss/*"]
+      playwright:
+        patterns: ["playwright", "@playwright/*"]
+    ignore:
+      # typescript-eslint and svelte-check do not support TypeScript 7 yet.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly

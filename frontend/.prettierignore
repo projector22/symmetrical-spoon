@@ -1,0 +1,8 @@
+# Package managers
+package-lock.json
+
+# Generated
+/static/
+/build/
+/coverage/
+/.svelte-kit/
